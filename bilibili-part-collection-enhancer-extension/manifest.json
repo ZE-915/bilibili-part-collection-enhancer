@@ -1,0 +1,46 @@
+{
+    "action": {
+        "default_icon": {
+            "128": "icons/icon128.png",
+            "16": "icons/icon16.png",
+            "48": "icons/icon48.png"
+        },
+        "default_popup": "popup.html",
+        "default_title": "B站分P与合集增强"
+    },
+    "author": "ZE-915",
+    "content_scripts": [
+        {
+            "js": [
+                "content.js"
+            ],
+            "matches": [
+                "https://www.bilibili.com/video/*"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "description": "将B站分P、合集的标题显示在标题栏、视频画面上方，对分P、合集总时长以及当前所看总时长等进行展示，对视频列表宽高进行自定义",
+    "icons": {
+        "128": "icons/icon128.png",
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png"
+    },
+    "manifest_version": 3,
+    "name": "B站分P与合集增强：小标题、累计时长、选集列表",
+    "permissions": [
+        "storage"
+    ],
+    "short_name": "B站分P与合集增强",
+    "version": "1.0.1",
+    "web_accessible_resources": [
+        {
+            "matches": [
+                "https://www.bilibili.com/*"
+            ],
+            "resources": [
+                "page-bridge.js"
+            ]
+        }
+    ]
+}

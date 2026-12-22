@@ -69,7 +69,7 @@
 
 ### 3.1 使用方法
 
-1. 下载本仓库，解压到任意文件夹。
+1. 在右侧Releases区域，下载`bilibili-part-collection-enhancer-extension.zip`，解压到任意文件夹。
 2. 打开浏览器扩展管理页：Chrome 是 `chrome://extensions`，Edge 是 `edge://extensions`。
 3. 打开右上角「开发者模式」。
 4. 点「加载已解压的扩展」，选择本仓库文件夹（包含 `manifest.json` 的那一层）。
@@ -78,12 +78,20 @@
 默认开启：分 P 小标题、分 P 累计时间、快捷键钉住标题、列表换行、列表宽高、合集累计时间；全屏左上角标题默认关闭。
 
 ### 3.2 文件结构
+```
+plugin/
+├── manifest.json        # 插件声明（Manifest V3）
+├── content.js           # 主逻辑：小标题、累计时间、钉住标题、列表换行与宽高、设置面板
+├── page-bridge.js       # 注入页面读取 __INITIAL_STATE__（分 P 时长、合集数据），发回内容脚本
+├── popup.html           # 插件弹窗：七个功能开关与自定义入口
+├── popup.js
+├── popup.css
+└── icons/               # 插件图标
+    ├── icon16.png
+    ├── icon48.png
+    └── icon128.png
+```
 
-- `manifest.json` — 插件声明（Manifest V3）
-- `content.js` — 主逻辑：小标题、累计时间、钉住标题、列表换行与宽高、设置面板
-- `page-bridge.js` — 注入页面读取 `__INITIAL_STATE__`（分 P 时长、合集数据），发回内容脚本
-- `popup.html` / `popup.js` / `popup.css` — 插件弹窗：七个功能开关与自定义入口
-- `icons/` — 插件图标
 
 ## 说明
 
